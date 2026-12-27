@@ -1,0 +1,16 @@
+# The Claude brain (its offline tests need no package)
+anthropic>=2.22,<3
+# Claude Code sessions and tasks on the PC (161 MB, brings its own Claude Code)
+claude-agent-sdk>=0.2.205,<0.3; sys_platform == "win32"
+
+# The voice bridge
+aioesphomeapi>=46,<47         # hold_subscription uses one call that is not public
+zeroconf>=0.150,<1            # the name jarvis.local, for the phone app; aioesphomeapi needs it too
+transcribe-cpp>=0.6,<0.7      # local speech-to-text (Vulkan / Metal / CPU)
+piper-tts>=1.9,<2             # the voice, on the CPU
+truststore>=0.10.5,<1        # lets Windows check certificates, also those Python does not know
+numpy
+
+# Music on the Echo
+ytmusicapi>=1.12.5,<2         # finds songs, without an account
+websockets>=17.3,<18          # drives the browser window the music plays in

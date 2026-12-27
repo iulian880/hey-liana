@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Liana</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f4f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Liana">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+<script src="app.js" type="module"></script>
+</head>
+<body>
+<svg hidden>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.6v14.8c0 .8.9 1.3 1.6.8l11-7.4a1 1 0 0 0 0-1.6l-11-7.4A1 1 0 0 0 7 4.6z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><rect x="5.5" y="4" width="4.5" height="16" rx="1.4"/><rect x="14" y="4" width="4.5" height="16" rx="1.4"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M3 6.4v11.2c0 .8.9 1.3 1.6.8L12 13v4.600c0 .8.9 1.300 1.600.8l7-5.600a1 1 0 0 0 0-1.600l-7-5.600c-.7-.5-1.600 0-1.600.8V11L4.600 5.600C3.900 5.100 3 5.600 3 6.400z"/></symbol>
+  <symbol id="previous" viewBox="0 0 24 24"><use href="#next" transform="matrix(-1 0 0 1 24 0)"/></symbol>
+  <symbol id="note" viewBox="0 0 24 24"><path d="M9 17.500V5.500l11-2v12" class="line"/><circle cx="6.500" cy="17.500" r="2.700"/><circle cx="17.500" cy="15.500" r="2.700"/></symbol>
+  <symbol id="bubble" viewBox="0 0 24 24"><path d="M12 4c5 0 9 3.300 9 7.500S17 19 12 19c-1 0-2-.1-2.900-.4L4.500 20.500l1.200-3.600C4 15.500 3 13.600 3 11.500 3 7.300 7 4 12 4z" class="line"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.800" class="line"/><path d="M12 7v5.200l3.400 2" class="line"/></symbol>
+  <symbol id="screen" viewBox="0 0 24 24"><rect x="3" y="4.500" width="18" height="12" rx="2" class="line"/><path d="M8.500 20h7" class="line"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" class="line"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14" class="line"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M12 19V5.500M6 11l6-6 6 6" class="line"/></symbol>
+  <symbol id="stop" viewBox="0 0 24 24"><rect x="6.500" y="6.500" width="11" height="11" rx="2"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" class="line"/></symbol>
+  <symbol id="mute" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M16 9.500l5 5M21 9.500l-5 5" class="line"/></symbol>
+</svg>
+
+<p id="away" role="alert" hidden>Nu ajung la PC. E pornit, iar telefonul e pe Wi-Fi-ul de acasă?</p>
+
+<main>
+  <section id="muzica" aria-labelledby="muzica-title">
+    <h1 id="muzica-title" class="hidden-text">Muzica de pe boxă</h1>
+    <div id="ring">
+      <svg viewBox="0 0 320 320" aria-hidden="true">
+        <path class="track" pathLength="100" d="M87 286.440A146 146 0 1 1 233 286.440"/>
+        <path class="light" pathLength="100" d="M87 286.440A146 146 0 1 1 233 286.440"/>
+        <circle class="chase" cx="160" cy="160" r="146" pathLength="100"/>
+        <g class="knob"><circle cx="87" cy="286.440" r="13"/></g>
+        <path class="grip" d="M87 286.440A146 146 0 1 1 233 286.440"/>
+      </svg>
+      <div id="top">
+        <img id="art" alt="" hidden referrerpolicy="no-referrer">
+        <button type="button" data-tool="echo_volume" data-action="up" aria-label="Boxa mai tare"><svg><use href="#plus"/></svg></button>
+        <button type="button" data-tool="echo_volume" data-action="down" aria-label="Boxa mai încet"><svg><use href="#minus"/></svg></button>
+      </div>
+      <label class="hidden-text" for="volume">Volumul boxei</label>
+      <input id="volume" type="range" min="0" max="100" step="5" class="hidden-text">
+      <output id="level" for="volume"></output>
+    </div>
+    <div id="song" aria-live="polite"><h2></h2><p></p></div>
+    <div class="player">
+      <button type="button" data-tool="music_control" data-action="previous" aria-label="Melodia dinainte"><svg><use href="#previous"/></svg></button>
+      <button type="button" id="toggle" aria-label="Pornește"><svg><use href="#play"/></svg></button>
+      <button type="button" data-tool="music_control" data-action="next" aria-label="Melodia următoare"><svg><use href="#next"/></svg></button>
+    </div>
+    <form id="find">
+      <label class="hidden-text" for="query">Ce muzică vrei?</label>
+      <input id="query" type="search" enterkeyhint="search" autocomplete="off" maxlength="200" placeholder="Ce muzică vrei?">
+      <button type="submit">Pune</button>
+      <fieldset class="segments">
+        <legend class="hidden-text">Ce cauți</legend>
+        <label><input type="radio" name="kind" value="artist" checked><span>Artist</span></label>
+        <label><input type="radio" name="kind" value="song"><span>Melodie</span></label>
+        <label><input type="radio" name="kind" value="playlist"><span>Playlist</span></label>
+      </fieldset>
+    </form>
+    <p id="install" hidden><span>Ca să o ai ca aplicație: apasă Partajează, apoi „Adaugă la ecranul principal”.</span>
+      <button type="button" aria-label="Ascunde sfatul"><svg><use href="#close"/></svg></button></p>
+  </section>
+
+  <section id="jarvis" aria-labelledby="jarvis-title" hidden>
+    <header><h1 id="jarvis-title">Liana</h1><p id="spent"></p></header>
+    <ol id="talk"></ol>
+    <form id="say">
+      <label class="hidden-text" for="words">Scrie-i Lianei</label>
+      <textarea id="words" rows="1" enterkeyhint="send" maxlength="2000" placeholder="Scrie-i Lianei"></textarea>
+      <button type="submit" aria-label="Trimite"><svg><use href="#send"/></svg></button>
+    </form>
+  </section>
+
+  <section id="ceas" aria-labelledby="ceas-title" hidden>
+    <header><h1 id="ceas-title">Ceas</h1></header>
+    <h2>Cronometre</h2>
+    <ul id="timers"></ul>
+    <form id="start">
+      <label class="hidden-text" for="timer-name">Pentru ce</label>
+      <input id="timer-name" type="text" maxlength="60" autocomplete="off" placeholder="Pentru ce (dacă vrei)">
+      <div class="chips">
+        <button type="button" data-minutes="1">1 min</button><button type="button" data-minutes="5">5 min</button>
+        <button type="button" data-minutes="10">10 min</button><button type="button" data-minutes="15">15 min</button>
+        <button type="button" data-minutes="30">30 min</button><button type="button" data-minutes="60">1 oră</button>
+      </div>
+      <div class="row">
+        <label class="hidden-text" for="minutes">Minute</label>
+        <input id="minutes" type="number" inputmode="numeric" min="1" max="1440" placeholder="Alt număr de minute" required>
+        <button type="submit">Pornește</button>
+      </div>
+    </form>
+    <h2>Alarme</h2>
+    <ul id="alarms"></ul>
+    <button type="button" id="add-alarm" class="wide">Adaugă o alarmă</button>
+    <p class="aside">Alarmele stau în boxă și sună și cu PC-ul închis. Cronometrele au nevoie de PC pornit.</p>
+  </section>
+
+  <section id="pc" aria-labelledby="pc-title" hidden>
+    <header><h1 id="pc-title">PC</h1></header>
+    <h2>Deschide</h2>
+    <div id="apps" class="chips"></div>
+    <h2>Ce se aude pe PC</h2>
+    <div class="player small">
+      <button type="button" data-tool="pc_media" data-action="previous" aria-label="Piesa dinainte pe PC"><svg><use href="#previous"/></svg></button>
+      <button type="button" data-tool="pc_media" data-action="play_pause" aria-label="Pornește sau oprește pe PC"><svg><use href="#play"/></svg></button>
+      <button type="button" data-tool="pc_media" data-action="next" aria-label="Piesa următoare pe PC"><svg><use href="#next"/></svg></button>
+      <button type="button" data-tool="pc_volume" data-action="down" aria-label="PC-ul mai încet"><svg><use href="#minus"/></svg></button>
+      <button type="button" data-tool="pc_volume" data-action="up" aria-label="PC-ul mai tare"><svg><use href="#plus"/></svg></button>
+      <button type="button" data-tool="pc_volume" data-action="mute" aria-label="Fără sunet pe PC"><svg><use href="#mute"/></svg></button>
+    </div>
+    <h2>Calculatorul</h2>
+    <div class="list">
+      <button type="button" data-tool="pc_power" data-action="lock">Blochează ecranul</button>
+      <button type="button" data-tool="pc_power" data-action="sleep" data-done="Calculatorul intră în sleep în câteva secunde.">Pune în sleep</button>
+      <button type="button" data-tool="pc_power" data-action="restart" data-done="Calculatorul repornește într-un minut.">Repornește</button>
+      <button type="button" data-tool="pc_power" data-action="shutdown" data-done="Calculatorul se închide într-un minut." class="danger">Închide calculatorul</button>
+      <button type="button" data-tool="pc_power" data-action="cancel" data-done="Am anulat.">Anulează închiderea</button>
+    </div>
+    <p class="aside">Cu PC-ul în sleep sau închis, Liana și aplicația nu mai răspund.</p>
+  </section>
+</main>
+
+<nav aria-label="Ecrane">
+  <a href="#muzica"><svg><use href="#note"/></svg>Muzică</a>
+  <a href="#jarvis"><svg><use href="#bubble"/></svg>Liana</a>
+  <a href="#ceas"><svg><use href="#clock"/></svg>Ceas</a>
+  <a href="#pc"><svg><use href="#screen"/></svg>PC</a>
+</nav>
+
+<p id="toast" role="status"></p>
+
+<dialog id="sure" aria-labelledby="question">
+  <form method="dialog">
+    <p id="question"></p>
+    <button value="yes" class="wide danger">Da</button>
+    <button value="" class="wide quiet" autofocus>Renunță</button>
+  </form>
+</dialog>
+
+<dialog id="alarm" aria-labelledby="alarm-title">
+  <form method="dialog">
+    <h2 id="alarm-title">Alarmă nouă</h2>
+    <label class="hidden-text" for="alarm-time">Ora</label>
+    <input id="alarm-time" type="time" required>
+    <fieldset class="days">
+      <legend>Se repetă</legend>
+      <label><input type="checkbox" value="mon"><span aria-hidden="true">L</span><span class="hidden-text">Luni</span></label>
+      <label><input type="checkbox" value="tue"><span aria-hidden="true">Ma</span><span class="hidden-text">Marți</span></label>
+      <label><input type="checkbox" value="wed"><span aria-hidden="true">Mi</span><span class="hidden-text">Miercuri</span></label>
+      <label><input type="checkbox" value="thu"><span aria-hidden="true">J</span><span class="hidden-text">Joi</span></label>
+      <label><input type="checkbox" value="fri"><span aria-hidden="true">V</span><span class="hidden-text">Vineri</span></label>
+      <label><input type="checkbox" value="sat"><span aria-hidden="true">S</span><span class="hidden-text">Sâmbătă</span></label>
+      <label><input type="checkbox" value="sun"><span aria-hidden="true">D</span><span class="hidden-text">Duminică</span></label>
+    </fieldset>
+    <label class="hidden-text" for="alarm-name">Nume</label>
+    <input id="alarm-name" type="text" maxlength="60" autocomplete="off" placeholder="Nume (dacă vrei)">
+    <button value="save" class="wide">Salvează</button>
+    <button value="delete" class="wide danger" formnovalidate>Șterge alarma</button>
+    <button value="" class="wide quiet" formnovalidate>Renunță</button>
+  </form>
+</dialog>
+</body>
+</html>

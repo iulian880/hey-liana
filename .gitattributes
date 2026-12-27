@@ -1,0 +1,9 @@
+* text=auto
+*.cmd text eol=crlf
+*.sh text eol=lf
+*.rc text eol=lf
+cable/echo/** -text
+cable/permanent/** -text
+*.tflite binary
+*.png binary
+*.wav binary

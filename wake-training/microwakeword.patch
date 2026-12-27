@@ -1,0 +1,63 @@
+diff --git a/microwakeword/data.py b/microwakeword/data.py
+index d1b2992..c447979 100644
+--- a/microwakeword/data.py
++++ b/microwakeword/data.py
+@@ -494,6 +494,21 @@ class FeatureHandler(object):
+             sample_count += provider.get_mode_size(mode)
+         return sample_count
+ 
++    def _ambient_on_disk(self, mode, features_length):
++        """The same windows as get_data, made once and kept in a file instead of in memory."""
++        if not hasattr(self, "_ambient"):
++            self._ambient = {}
++        if mode not in self._ambient:
++            path, count, labels = f"ambient_{mode}_{features_length}.bin", 0, []
++            with open(path, "wb") as file:
++                for provider in self.feature_providers:
++                    for window in provider.get_feature_generator(mode, features_length, "split"):
++                        file.write(np.ascontiguousarray(window, dtype=np.float32).tobytes())
++                        labels.append(provider.label)
++            shape = (len(labels), features_length, 40)
++            self._ambient[mode] = (np.memmap(path, np.float32, "r", shape=shape), np.array(labels), np.ones(len(labels)))
++        return self._ambient[mode]
++
+     def get_data(
+         self,
+         mode: str,
+@@ -528,6 +543,9 @@ class FeatureHandler(object):
+             weights: penalizing weight for incorrect predictions for each spectrogram
+         """
+ 
++        if mode.endswith("_ambient") and truncation_strategy == "split":
++            return self._ambient_on_disk(mode, features_length)
++
+         if mode == "training":
+             sample_count = batch_size
+         elif (mode == "validation") or (mode == "testing"):
+diff --git a/microwakeword/train.py b/microwakeword/train.py
+index 9eb88e7..2bb51bc 100644
+--- a/microwakeword/train.py
++++ b/microwakeword/train.py
+@@ -87,13 +87,15 @@ def validate_nonstreaming(config, data_processor, model, test_set):
+ 
+         # XXX: tf no longer provides a way to evaluate a model without updating metrics
+         with swap_attribute(model, "reset_metrics", lambda: None):
+-            ambient_predictions = model.evaluate(
+-                ambient_testing_fingerprints,
+-                ambient_testing_ground_truth,
+-                batch_size=1024,
+-                return_dict=True,
+-                verbose=0,
+-            )
++            # in parts: the metrics add up, as they are not reset between calls
++            for start in range(0, len(ambient_testing_fingerprints), 8192):
++                ambient_predictions = model.evaluate(
++                    np.array(ambient_testing_fingerprints[start : start + 8192]),
++                    ambient_testing_ground_truth[start : start + 8192],
++                    batch_size=1024,
++                    return_dict=True,
++                    verbose=0,
++                )
+ 
+         duration_of_ambient_set = (
+             data_processor.get_mode_duration("validation_ambient") / 3600.0

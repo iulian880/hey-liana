@@ -1,0 +1,101 @@
+# Put here by echo-dot-assist: cable/install.py. Taking this file away undoes the installation.
+#
+# Amazon's /init.rc reads this file before all the others, for "service blocks that override", and this
+# Echo came without one. init keeps the first definition of a service, so these win over Amazon's.
+
+# echod in the place of Amazon's lights. The name has to stay: echod restarts itself by it.
+service ledcontroller /system/bin/sh /data/misc/echolocal/program/boot.sh
+    class main
+    seclabel u:r:adbd:s0
+
+# Amazon's own line, without "disabled": its Wi-Fi service used to start it.
+service dhcpcd-wlan0 /system/bin/dhcpcd wlan0 -AdLK
+    class main
+
+# Off: what holds the microphones, the speaker, the buttons or Bluetooth, or talks to Amazon. This is the
+# list of EchoLocal 0.0.19 without fosflags, which on an unlocked Echo is what keeps adb on, plus the two
+# light shows that would wait for ledcontroller for ever. There is no /off, so init starts nothing.
+service boot2_anim_start /off
+    disabled
+service boot2_anim_stop /off
+    disabled
+service mixer /off
+    disabled
+service BTSinkPlayer /off
+    disabled
+service btmanagerd /off
+    disabled
+service blemesh_service /off
+    disabled
+service puffin /off
+    disabled
+service puffinmrmd /off
+    disabled
+service ahe /off
+    disabled
+service smarthomed /off
+    disabled
+service commsd /off
+    disabled
+service shs /off
+    disabled
+service amakit_server /off
+    disabled
+service tokend /off
+    disabled
+service provisionerd /off
+    disabled
+service oobed_on_boot /off
+    disabled
+service UdssCampSvc /off
+    disabled
+service assetmgrd /off
+    disabled
+service dacd /off
+    disabled
+service uxeventd /off
+    disabled
+service adepd /off
+    disabled
+service ace_metricd /off
+    disabled
+service aceusagestatd /off
+    disabled
+service usagestat_protod /off
+    disabled
+service acedropboxd /off
+    disabled
+service minerva_service /off
+    disabled
+service trackerd /off
+    disabled
+service logmgr /off
+    disabled
+service ace_coex_metric /off
+    disabled
+service otad /off
+    disabled
+service ace_otad /off
+    disabled
+service halo-bssid-scan /off
+    disabled
+service acebuttond /off
+    disabled
+service aceinputmanager /off
+    disabled
+service ace_sensorsd /off
+    disabled
+service perfmonitord /off
+    disabled
+service perfrecoveryd /off
+    disabled
+service factory-reset /off
+    disabled
+service avahi-daemon /off
+    disabled
+service neo-coordinator /off
+    disabled
+service neo-init /off
+    disabled
+service fireos-dha /off
+    disabled

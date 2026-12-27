@@ -66,6 +66,7 @@ async def shoot(port: int, home: str) -> None:
         await call("Page.setBypassCSP", enabled=True)                 # only here: the invented cover is not a file on the web
         await call("Emulation.setEmulatedMedia", features=[{"name": "prefers-color-scheme", "value": "dark"}])
         await picture((HERE / "banner.html").as_uri(), "banner.png", 1280, 400, 1.5)
+        await picture((HERE / "social.html").as_uri(), "social.png", 1280, 640, 1)
         for screen, name in (("muzica", "app-music"), ("jarvis", "app-talk"), ("ceas", "app-clock"), ("pc", "app-pc")):
             await picture(f"{home}#{screen}", f"{name}.png", 390, 780, 2, 3)
 

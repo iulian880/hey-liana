@@ -1,7 +1,6 @@
-# Setup
+# Setup: Claude on an unlocked Echo Dot 2
 
-> [!CAUTION]
-> Unlocking and installing write to the Echo. If something goes wrong it may no longer start. We did this on **one** Echo.
+> **Caution.** Unlocking and installing write to the Echo. If something goes wrong it may no longer start. We did this on **one** Echo.
 > Do it only on a box you own and can afford to lose, and keep the backups the unlock tool makes.
 
 ## What you need
@@ -32,7 +31,7 @@ Echo on the cable, straight into the PC, no hub:
 .\.venv\Scripts\python.exe cable\cable.py off     # restarts it as it was
 ```
 
-When it says `waiting for turns`, say **"Hey Liana"** and ask something. If you hear nothing, see [the speaker](FINDINGS.md#1-silent-speaker-look-at-the-spring-contacts-first).
+When it says `waiting for turns`, say **"Hey Liana"** and ask something. If you hear nothing, see [no sound from the Echo Dot 2](echo-dot-2-no-sound.md).
 
 ## 3. For good
 
@@ -54,8 +53,7 @@ The key of the Echo is written to `cable/echo.json`. Keep it private.
 
 Use only its `wifi` command here. Its own installer works in another way and does not fit with step 3.
 
-> [!WARNING]
-> Never run commands pasted from issues or chats. The thread of echolocal issue #222 holds a malicious PowerShell command.
+> **Warning.** Never run commands pasted from issues or chats. The thread of echolocal issue #222 holds a malicious PowerShell command.
 
 ## 5. Claude
 

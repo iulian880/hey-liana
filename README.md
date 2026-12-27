@@ -4,7 +4,7 @@
 
 ### Say "Hey Liana" to a 2016 Echo Dot and talk to Claude, in Romanian.
 
-Hey Liana replaces Alexa on an unlocked Echo Dot 2. Your Windows PC turns speech into text and makes the voice; only text goes to Claude. It needs no Home Assistant and no Amazon account.
+Got an old Echo Dot in a drawer? Hey Liana replaces Alexa on an unlocked **Amazon Echo Dot 2** (2nd generation, RS03QR, codename `biscuit`), on top of [echolocal](https://github.com/ygelfand/echolocal). Your Windows PC turns speech into text and makes the voice; only text goes to Claude. It needs no Home Assistant and no Amazon account.
 
 [![Tests](https://github.com/iulian880/hey-liana/actions/workflows/tests.yml/badge.svg)](https://github.com/iulian880/hey-liana/actions/workflows/tests.yml)
 [![Release](https://img.shields.io/github/v/release/iulian880/hey-liana?style=flat&labelColor=07111C&color=1B70E2)](https://github.com/iulian880/hey-liana/releases/latest)
@@ -13,7 +13,7 @@ Hey Liana replaces Alexa on an unlocked Echo Dot 2. Your Windows PC turns speech
 ![Language](https://img.shields.io/badge/speaks-Romanian-F4B860?style=flat&labelColor=07111C)
 [![Licence](https://img.shields.io/badge/code-MIT-34D399?style=flat&labelColor=07111C)](LICENSE)
 
-**[🚀 Setup](docs/SETUP.md)** · **[📖 Manual (RO)](docs/MANUAL.ro.md)** · **[🔬 What we found in the Dot 2](docs/FINDINGS.md)** · **[🎙️ Train your own wake word](wake-training/README.md)**
+**[🚀 Setup](docs/SETUP.md)** · **[📖 Manual (RO)](docs/MANUAL.ro.md)** · **[🔬 What we found in the Dot 2](docs/FINDINGS.md)** · **[🎙️ Train your own wake word](wake-training/README.md)** · **[💬 Questions](https://github.com/iulian880/hey-liana/discussions)**
 
 </div>
 
@@ -116,7 +116,7 @@ So it wakes by mistake more often than the stock word, mostly at names such as D
 - **Above about 900 Hz the box is 7 to 12 dB quieter.** We measured it with its own microphones and correct for it.
 - **It can be installed without touching the boot image.**
 
-The details, and what is only a guess, are in **[docs/FINDINGS.md](docs/FINDINGS.md)**.
+No sound from your Echo Dot 2? Start with [the light turns on but there is no sound](docs/echo-dot-2-no-sound.md). The details, and what is only a guess, are in **[docs/FINDINGS.md](docs/FINDINGS.md)**.
 
 ## 🧪 Where it stands
 
@@ -142,6 +142,22 @@ More than 400 offline tests run on every change. They need no Echo and make no p
 - Messages, comments in the start files and the app are in Romanian; the code is in English.
 
 </details>
+
+## ❓ Questions people ask
+
+**Can I use it on an Echo Dot 3 or an Echo Show?** Not as it is. The installer accepts only the Echo Dot 2. [echolocal](https://github.com/ygelfand/echolocal) supports more models, with Home Assistant.
+
+**Does it unlock (jailbreak) the Echo?** No. That is the work of [firebreak](https://github.com/bboe/firebreak), and it comes first.
+
+**Can it speak another language?** Not tried. You would need a Piper voice (`TTS_VOICE`), the language of the speech model (`STT_LANGUAGE`), a stock wake word such as `hey_jarvis`, and a translation of the fixed phrases and the app.
+
+**Is it free?** The programs are. The answers from Claude are paid through the API, by use.
+
+**I made one, or I am stuck.** Tell us in [Discussions](https://github.com/iulian880/hey-liana/discussions).
+
+## 🇷🇴 Pe scurt, în română
+
+Asistent vocal în limba română pe un Amazon Echo Dot 2 vechi, deblocat, cu Claude și fără Alexa. Îi spui „Hey Liana” și îi vorbești normal. Vezi [manualul în română](docs/MANUAL.ro.md).
 
 ## 🧱 What is where
 

@@ -1,0 +1,28 @@
+title: Hey Liana
+description: Turn an unlocked Amazon Echo Dot 2 (2nd generation, 2016) into a Romanian voice assistant with Claude. No Alexa, no Home Assistant needed.
+url: https://iulian880.github.io
+baseurl: /hey-liana
+repository: iulian880/hey-liana
+theme: jekyll-theme-primer
+plugins: [jekyll-seo-tag, jekyll-sitemap]
+exclude: [assets/make_images.py, assets/banner.html, assets/social.html]
+defaults:
+  - scope: {path: ""}
+    values: {image: /assets/social.png, lang: en}
+  - scope: {path: "SETUP.md"}
+    values:
+      title: "Setup: put Claude on an unlocked Echo Dot 2"
+      description: "Step by step: replace Alexa with Claude on an unlocked Amazon Echo Dot 2nd generation (RS03QR), from a Windows PC, with a trial that installs nothing."
+  - scope: {path: "FINDINGS.md"}
+    values:
+      title: "Echo Dot 2 (biscuit) hardware notes: sound, microphones, install"
+      description: "Measured on an unlocked Amazon Echo Dot 2nd generation (RS03QR, biscuit): silent speaker, muffled sound, 16 and 48 kHz audio, installing without the boot image."
+  - scope: {path: "MANUAL.ro.md"}
+    values:
+      title: "Asistent vocal în limba română pe Echo Dot 2: manualul Hey Liana"
+      description: "Ce știe să facă Hey Liana, asistentul vocal în limba română cu Claude pe un Amazon Echo Dot 2 deblocat, fără Alexa."
+      lang: ro
+  - scope: {path: "echo-dot-2-no-sound.md"}
+    values:
+      title: "Echo Dot 2nd generation: light turns on but no sound"
+      description: "Echo Dot 2 (RS03QR) reacts and the light works, but the speaker is silent while AUX works? On ours the speaker's spring contacts did not touch the board."

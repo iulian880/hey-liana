@@ -1,6 +1,6 @@
 # Manualul lui Hey Liana
 
-[English](../README.md) · [Instalare (engleză)](SETUP.md) · [Ce am aflat despre Echo Dot 2 (engleză)](FINDINGS.md)
+[English](https://github.com/iulian880/hey-liana) · [Instalare (engleză)](SETUP.md) · [Ce am aflat despre Echo Dot 2 (engleză)](FINDINGS.md)
 
 Asistent vocal local pe un **Echo Dot 2 (biscuit)** deblocat, cu **Claude** pe post de creier.
 Vocea rulează local (privat, gratis). La Claude pleacă numai text: întrebarea și ce citesc uneltele pentru răspuns, de exemplu lista dispozitivelor din casă sau finalul unei sesiuni. Ce muzică ceri află și YouTube Music.

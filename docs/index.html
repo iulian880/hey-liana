@@ -1,0 +1,66 @@
+---
+title: Take Alexa out of an Echo Dot 2 and put Claude in it
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+<link rel="icon" href="assets/icon.png">
+<style>
+:root{color-scheme:dark;--ink:#f1f6fb;--soft:#a9bacb;--line:#1a2a3b;--blue:#1b70e2;--tip:#55dcff}
+*{box-sizing:border-box}body{margin:0;background:#07111c;color:var(--ink);font:400 1.125rem/1.6 system-ui,"Segoe UI",sans-serif}
+main{max-width:62rem;margin:0 auto;padding:4rem 1.25rem}
+header{display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center}
+h1{font-size:clamp(2.2rem,6vw,3.75rem);line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:1.75rem;line-height:1.2;margin:4rem 0 1rem}p{margin:1rem 0;max-width:44rem}header p{color:var(--soft);font-size:1.25rem}
+a{color:var(--tip)}.go{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.75rem}.go a{padding:.65rem 1.3rem;border-radius:2rem;text-decoration:none;font-weight:600;border:1px solid var(--blue);color:var(--ink)}.go a:first-child{background:var(--blue)}
+a:focus-visible{outline:3px solid var(--tip);outline-offset:3px}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}.shots img{width:100%;height:auto;border-radius:1rem;border:1px solid var(--line);display:block}
+li{margin:.5rem 0;max-width:44rem}.note{border-left:4px solid #f4b860;padding-left:1rem}footer{margin-top:4rem;padding-top:1.5rem;border-top:1px solid var(--line);color:var(--soft);font-size:1rem}
+@media(max-width:44rem){header{grid-template-columns:1fr}header svg{width:9rem;height:9rem;grid-row:1}.shots{grid-template-columns:1fr 1fr}main{padding-top:2rem}}
+</style>
+</head>
+<body><main>
+<header><div>
+<h1>Take Alexa out of an Echo Dot 2 and put Claude in it</h1>
+<p>Hey Liana turns an unlocked Amazon Echo Dot 2nd generation (2016, RS03QR, codename biscuit) into a Romanian voice assistant. It needs no Alexa, no Amazon account and no Home Assistant.</p>
+<div class="go"><a href="https://github.com/iulian880/hey-liana">See it on GitHub</a><a href="SETUP.html">How to build it</a></div>
+</div>
+<svg width="240" height="240" viewBox="0 0 320 320" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="160" cy="160" r="146" stroke="#1a2a3b" stroke-width="16"/><circle cx="160" cy="160" r="116" fill="#0d1926"/><circle cx="160" cy="160" r="146" stroke="#1b70e2" stroke-width="16" pathLength="100" stroke-dasharray="62 100" transform="rotate(120 160 160)"/><circle cx="160" cy="160" r="146" stroke="#55dcff" stroke-width="16" pathLength="100" stroke-dasharray="9 100" transform="rotate(330 160 160)"/><path stroke="#f1f6fb" stroke-width="10" d="M100 148v24M124 128v64M148 104v112M172 122v76M196 138v44M220 150v20"/></svg>
+</header>
+
+<h2>What it does</h2>
+<ul>
+<li>Wakes at "Hey Liana", on the Echo itself.</li>
+<li>Turns speech into text and makes the voice on your Windows PC. Only text goes to Claude.</li>
+<li>Answers questions, reads the news, tells the weather, sets alarms and plays music.</li>
+<li>Opens programs on the PC and gives tasks to Claude Code, after asking you.</li>
+</ul>
+
+<h2>The phone app</h2>
+<div class="shots">
+<img src="assets/app-music.png" width="780" height="1560" alt="Music screen with a volume ring">
+<img src="assets/app-talk.png" width="780" height="1560" alt="Chat with Liana" loading="lazy">
+<img src="assets/app-clock.png" width="780" height="1560" alt="Timers and alarms" loading="lazy">
+<img src="assets/app-pc.png" width="780" height="1560" alt="Buttons for the PC" loading="lazy">
+</div>
+
+<h2>Build your own</h2>
+<p>You need an Echo Dot 2 that is already unlocked, a Windows PC that stays on, and API credit from Anthropic. You can try it from the Echo's memory before you install anything.</p>
+<p class="note">We tried it on one Echo Dot 2. Unlocking and installing write to the Echo and can leave it unable to start.</p>
+<ul>
+<li><a href="SETUP.html">Setup, step by step</a></li>
+<li><a href="FINDINGS.html">What we found out about the Echo Dot 2</a></li>
+<li><a href="echo-dot-2-no-sound.html">Echo Dot 2: the light turns on but there is no sound</a></li>
+<li><a href="https://github.com/iulian880/hey-liana/tree/main/wake-training">Train your own wake word</a></li>
+<li><a href="https://github.com/iulian880/hey-liana/discussions">Ask a question or show your own</a></li>
+</ul>
+
+<section lang="ro">
+<h2>Asistent vocal în limba română pe un Echo Dot 2</h2>
+<p>Hey Liana transformă un Amazon Echo Dot 2 deblocat într-un asistent vocal care vorbește românește, cu Claude, fără Alexa. Citește <a href="MANUAL.ro.html">manualul în română</a>.</p>
+</section>
+
+<footer>Code under the MIT licence. The voice and the "Hey Liana" model are for non-commercial use. Not affiliated with Amazon or Anthropic.</footer>
+</main></body></html>
